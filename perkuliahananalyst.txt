@@ -1,0 +1,4 @@
+Perkuliahan
+analyst.py
+
+ini kesatuan
