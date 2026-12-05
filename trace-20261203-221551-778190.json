@@ -1,0 +1,132 @@
+{
+  "id": "A01",
+  "berkas": "Perkuliahan.xlsx",
+  "sha256": "d1d5ae55894854a3f99c582f319c97763598603afe8a278a1abc4774293d4a42",
+  "pertanyaan": "Bagaimana prediksi kelulusan saya?",
+  "model": null,
+  "aturan": "KNN k=3; jarak Manhattan; seri jarak menurut ID; label nilai akhir >=60",
+  "bukti": {
+    "profil": {
+      "sumber": {
+        "ID": "A01",
+        "Kehadiran": 72,
+        "Tugas": 57,
+        "UTS": 52,
+        "sumber": "Aktif!A2:D2"
+      },
+      "teks": "Kehadiran 72, Tugas 57, UTS 52."
+    },
+    "prediksi": {
+      "tetangga": [
+        {
+          "ID": "H05",
+          "Kehadiran": 70,
+          "Tugas": 55,
+          "UTS": 50,
+          "NilaiAkhir": 56,
+          "sumber": "Historis!A6:E6",
+          "selisih": [
+            2,
+            2,
+            2
+          ],
+          "jarak": 6,
+          "label": "Belum lulus"
+        },
+        {
+          "ID": "H04",
+          "Kehadiran": 75,
+          "Tugas": 60,
+          "UTS": 55,
+          "NilaiAkhir": 62,
+          "sumber": "Historis!A5:E5",
+          "selisih": [
+            3,
+            3,
+            3
+          ],
+          "jarak": 9,
+          "label": "Lulus"
+        },
+        {
+          "ID": "H06",
+          "Kehadiran": 65,
+          "Tugas": 50,
+          "UTS": 45,
+          "NilaiAkhir": 52,
+          "sumber": "Historis!A7:E7",
+          "selisih": [
+            7,
+            7,
+            7
+          ],
+          "jarak": 21,
+          "label": "Belum lulus"
+        }
+      ],
+      "suara_lulus": 1,
+      "teks": "Prediksi Belum lulus. 1 dari 3 tetangga historis lulus."
+    },
+    "dukungan": {
+      "dasar": "profil",
+      "aturan": "Indikator terendah; seri mengikuti urutan Kehadiran, Tugas, UTS.",
+      "teks": "Usulan diskusi: bahas kembali soal UTS yang belum dikuasai."
+    },
+    "evaluasi": {
+      "hasil": [
+        {
+          "id": "U01",
+          "sumber": "Uji!A2:E2",
+          "prediksi": "Lulus",
+          "aktual": "Lulus"
+        },
+        {
+          "id": "U02",
+          "sumber": "Uji!A3:E3",
+          "prediksi": "Belum lulus",
+          "aktual": "Belum lulus"
+        },
+        {
+          "id": "U03",
+          "sumber": "Uji!A4:E4",
+          "prediksi": "Lulus",
+          "aktual": "Belum lulus"
+        },
+        {
+          "id": "U04",
+          "sumber": "Uji!A5:E5",
+          "prediksi": "Lulus",
+          "aktual": "Lulus"
+        }
+      ],
+      "teks": "Prediksi cocok pada 3 dari 4 kasus uji."
+    },
+    "batas": {
+      "kolom": [
+        "Kehadiran",
+        "Tugas",
+        "UTS"
+      ],
+      "teks": "Data yang tersedia belum menjelaskan penyebab pribadi atau memastikan hasil akhir mahasiswa."
+    }
+  },
+  "status": "perhitungan_lokal",
+  "jawaban": [
+    {
+      "teks": "Kehadiran 72, Tugas 57, UTS 52.",
+      "bukti": "profil"
+    },
+    {
+      "teks": "Prediksi Belum lulus. 1 dari 3 tetangga historis lulus.",
+      "bukti": "prediksi"
+    },
+    {
+      "teks": "Usulan diskusi: bahas kembali soal UTS yang belum dikuasai.",
+      "bukti": "dukungan"
+    },
+    {
+      "teks": "Prediksi cocok pada 3 dari 4 kasus uji.",
+      "bukti": "evaluasi"
+    }
+  ]
+}
