@@ -80,7 +80,7 @@ def analyze(student_id, model=None, question="Bagaimana prediksi kelulusan saya?
     actions = {"Kehadiran":"diskusikan hambatan mengikuti perkuliahan", "Tugas":"tinjau satu tugas dan rubriknya bersama dosen", "UTS":"bahas kembali soal UTS yang belum dikuasai"}
     e = {
         "profil": dict(sumber=student, teks=", ".join(f"{k} {student[k]}" for k in features) + "."),
-        "prediksi": dict(tetangga=near, suara_lulus=votes, teks=f"Prediksi {result}. {votes} dari 3 tetangga historis lulus."),
+        "prediksi": dict(tetangga=near, suara_lulus=votes, teks=f"Prediksi {result}. {votes} dari 3 data historis lulus."),
         "dukungan": dict(dasar="profil", aturan="Indikator terendah; seri mengikuti urutan Kehadiran, Tugas, UTS.", teks=f"Usulan diskusi: {actions[low]}."),
         "evaluasi": dict(hasil=checks, teks=f"Prediksi cocok pada {correct} dari {len(test)} kasus uji."),
         "batas": dict(kolom=list(features), teks="Data yang tersedia belum menjelaskan penyebab pribadi atau memastikan hasil akhir mahasiswa.")
