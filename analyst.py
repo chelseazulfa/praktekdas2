@@ -194,3 +194,4 @@ if __name__ == "__main__":
         subprocess.run([sys.executable, "-m", "streamlit", "run", str(Path(__file__).resolve())], check=True)
     else:
         main()
+        
